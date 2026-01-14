@@ -1,0 +1,229 @@
+{
+	"info": {
+		"_postman_id": "c05e1dff-3c5f-4da7-aa67-7c2712794980",
+		"name": "Projekt - Sklep internetowy",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50540828",
+		"_collection_link": "https://stask1248-2686093.postman.co/workspace/stas-karns's-Workspace~ba08355c-8141-42ae-8b01-326fa4fdc12d/collection/50540828-c05e1dff-3c5f-4da7-aa67-7c2712794980?action=share&source=collection_link&creator=50540828"
+	},
+	"item": [
+		{
+			"name": "Rejestracja",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Jan Testowy\",\r\n  \"email\": \"jan@test.pl\",\r\n  \"password\": \"haslo123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Logowanie",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"jan@test.pl\",\r\n  \"password\": \"haslo123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Dodaj opinie",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc1NmRiYTE1ZWE5MTk3MzI2MzgwNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2ODM4Nzg3MCwiZXhwIjoxNzY4Mzg4NzcwfQ.oBCsKuiIiQnle5H327NH2_Q9KONssD2AgDGqR16DP88",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"productId\": 1,\r\n  \"rating\": 5,\r\n  \"comment\": \"Świetny produkt, polecam serdecznie!\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/reviews",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"reviews"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pobierz opinie produktu",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/reviews/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"reviews",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Usuń opinie",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc1NmRiYTE1ZWE5MTk3MzI2MzgwNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2ODM4Nzg3MCwiZXhwIjoxNzY4Mzg4NzcwfQ.oBCsKuiIiQnle5H327NH2_Q9KONssD2AgDGqR16DP88",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/reviews/ID_Opinii",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"reviews",
+						"ID_Opinii"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Złóż zamówienie",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"products\": [\r\n    {\r\n        \"productId\": 1,\r\n        \"title\": \"Plecak Fjalraven\",\r\n        \"quantity\": 2,\r\n        \"price\": 109.95,\r\n        \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg\"\r\n    }\r\n  ],\r\n  \"totalAmount\": 219.90\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/orders",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pobierz moje zamówienia",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Njc1NmRiYTE1ZWE5MTk3MzI2MzgwNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2ODM4Nzg3MCwiZXhwIjoxNzY4Mzg4NzcwfQ.oBCsKuiIiQnle5H327NH2_Q9KONssD2AgDGqR16DP88",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/orders",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pobierz wszystkie zamówienia",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
